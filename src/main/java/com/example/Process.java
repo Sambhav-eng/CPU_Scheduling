@@ -1,24 +1,24 @@
-/*Representation of a single process */
+
 package com.example;
-public class Process 
-{
-    int pid ;
-    int arrivaltime;
-    int bursttime;
 
-    int completiontime;
-    int turnaroundtime;
-    int waitingtime;
+/* Representation of a single process */
 
-    //Fucntion to set the values of the process
-    public Process(int pid , int arrivaltime , int burstime)
-    {
+public class Process {
+
+    public int pid;
+
+    public int arrivalTime;
+    public int burstTime;
+
+    public int completionTime;
+    public int turnaroundTime;
+    public int waitingTime;
+
+    // Constructor to initialize process values
+    public Process(int pid, int arrivalTime, int burstTime) {
+
         this.pid = pid;
-        this.arrivaltime = arrivaltime;
-        this.bursttime = burstime;
+        this.arrivalTime = arrivalTime;
+        this.burstTime = burstTime;
     }
-
-    //Example of a process -> Process( 1 , 0 , 5 ) , this can be 1st process with pid = 1 , arrival time = 0 and burst time = 5.
-
-    
 }

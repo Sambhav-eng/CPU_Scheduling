@@ -1,32 +1,35 @@
-//FCFS Scheduling Algorithm.
+
 package com.example;
 
-public class FCFSScheduler
-{
-    public static void execute(List<Process> processes)
-    {
-        // Implementation for FCFS scheduling algorithm
-        
-        //Sort the processes based on arrival time
-        processes.sort(Copmparator.comparingInt(p -> p.arrivaltime));
+import java.util.*;
+
+public class FCFSScheduler {
+
+    public static void execute(List<Process> processes) {
+
+        // Sort according to arrival time
+        processes.sort(
+            Comparator.comparingInt(p -> p.arrivalTime)
+        );
 
         int currentTime = 0;
 
-        for ( Process p : processes)
-        {
-            //Ideally, we should check if the current time is less than the arrival time of the process. If it is, we should move the current time to the arrival time of the process.
+        for (Process p : processes) {
 
-            //idle cpu time
+            // CPU remains idle if no process has arrived
+            if (currentTime < p.arrivalTime) {
+                currentTime = p.arrivalTime;
+            }
 
-            if( currentTime < p.arrivaltime)
-                currentTime = p.arrivaltime;
-            
-            p.completiontime = currentTime + p.bursttime ;
-            p.turnaroundtime = p.completiontime - p.arrivaltime;
-            p.waitingtime = p.turnaroundtime - p.bursttime;
+            p.completionTime = currentTime + p.burstTime;
 
-            currentTime = p.completiontime; 
-            
+            p.turnaroundTime =
+                p.completionTime - p.arrivalTime;
+
+            p.waitingTime =
+                p.turnaroundTime - p.burstTime;
+
+            currentTime = p.completionTime;
         }
     }
 }
