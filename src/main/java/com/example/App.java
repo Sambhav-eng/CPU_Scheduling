@@ -20,16 +20,18 @@ public class App extends Application
 
         button.setOnAction(e -> label.setText("Javafx is working"));
 
-        Vbox layout = new Vbox(20);
-        Layout.getChildren().addALL(label, button);
+        VBox layout = new VBox(20);
+        layout.getChildren().addAll(label, button);
 
         Scene scene = new Scene(layout,400,250);
 
-        stage.setTitle("")
+        stage.setTitle("My first javafx app ");
+        stage.setScene(scene);
+        stage.show();
 
     }
     public static void main( String[] args )
     {
-        System.out.println( "Hello World!" );
+        launch(args);
     }
 }
